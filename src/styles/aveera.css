@@ -1,0 +1,279 @@
+/* =========================
+   ROOT VARIABLES
+========================= */
+:root {
+  --primary: #39608e;
+  --secondary: #35a0d4;
+  --accent: #caf0f8;
+
+  --glass-bg: rgba(255, 255, 255, 0.16);
+  --glass-border: rgba(255, 255, 255, 0.3);
+
+  --field-bg: rgba(255, 255, 255, 0.35); /* 🔥 white transparent */
+  --field-border: rgba(255, 255, 255, 0.45);
+
+  --text: #ffffff;
+  --muted: rgba(255, 255, 255, 0.7);
+  --dark-bg: #0e2235;
+}
+
+/* =========================
+   RESET
+========================= */
+* {
+  box-sizing: border-box;
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: black;
+  overflow: hidden; /* no mobile scroll */
+}
+
+/* =========================
+   PAGE WRAPPER
+========================= */
+.aveera-wrapper {
+  position: relative;
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+  overflow: hidden;
+}
+
+/* =========================
+   BACKGROUND
+========================= */
+.bg-gradient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    to right,
+    var(--primary),
+    var(--secondary),
+    var(--primary)
+  );
+}
+
+.bg-pattern {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image: url("/aveera-pattern.svg");
+  background-repeat: repeat;
+  background-size: 800px 520px;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* =========================
+   GLASS CARD
+========================= */
+.glass-card {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  max-width: 700px;
+
+  padding: 26px 24px;
+  border-radius: 20px;
+
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--glass-border);
+
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
+  text-align: center;
+}
+
+/* =========================
+   LOGO
+========================= */
+.logo-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.8rem;
+}
+
+.logo-wrapper img {
+  height: 42px;
+  width: auto;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.4));
+}
+
+/* =========================
+   HEADINGS
+========================= */
+.glass-card h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  letter-spacing: 0.18em;
+}
+
+.tagline {
+  margin: 4px 0 14px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* =========================
+   FORM FIELD (FIXED)
+========================= */
+.field {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+/* =========================
+   INPUT / SELECT / TEXTAREA
+========================= */
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  padding: 22px 10px 9px;
+  border-radius: 12px;
+  border: 1px solid var(--field-border);
+  background-color: var(--field-bg); /* 🔥 white translucent */
+  color: #0e2235;
+  outline: none;
+  font-size: 0.88rem;
+  appearance: none;
+}
+
+/* Placeholder hidden for floating label */
+.field input::placeholder,
+.field textarea::placeholder {
+  color: transparent;
+}
+
+/* Select tweaks */
+.field select {
+  cursor: pointer;
+  color-scheme: light;
+}
+
+/* Dropdown options */
+.field select option {
+  background-color: #ffffff;
+  color: #0e2235;
+}
+
+/* =========================
+   FLOATING LABEL (FIXED)
+========================= */
+.field label {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.72rem;
+  color: rgba(14, 34, 53, 0.75);
+  pointer-events: none;
+  transition: all 0.2s ease;
+  z-index: 2;
+}
+
+/* Float conditions */
+.field input:focus + label,
+.field input:not(:placeholder-shown) + label,
+.field textarea:focus + label,
+.field textarea:not(:placeholder-shown) + label,
+.field select:focus + label,
+.field select[data-has-value="true"] + label {
+  top: -7px;
+  font-size: 0.58rem;
+  padding: 0 6px;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--primary);
+  border-radius: 6px;
+}
+
+/* =========================
+   TEXTAREA
+========================= */
+.field textarea {
+  resize: none;
+  min-height: 68px;
+}
+
+/* =========================
+   BUTTON
+========================= */
+button {
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px;
+  border-radius: 14px;
+  border: none;
+
+  background: linear-gradient(
+    135deg,
+    var(--secondary),
+    var(--primary)
+  );
+
+  color: white;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* =========================
+   ERRORS (FIXED)
+========================= */
+.has-error input,
+.has-error textarea,
+.has-error select {
+  border-color: #ff6b6b;
+}
+
+.error-text {
+  padding: 32px 10px;
+  position: absolute;
+  bottom: 0;
+  left: 4px;
+  font-size: 0.65rem;
+  color: #ff6b6b;
+  text-align: left;
+  line-height: 1;
+}
+
+/* =========================
+   SUCCESS
+========================= */
+.success {
+  padding: 14px 6px;
+  font-size: 0.9rem;
+  color: var(--primary);
+}
+
+/* =========================
+   SMALL DEVICES
+========================= */
+@media (max-height: 700px) {
+  .logo-wrapper img {
+    height: 36px;
+  }
+
+  .glass-card h1 {
+    font-size: 1.4rem;
+  }
+
+  .field textarea {
+    min-height: 56px;
+  }
+}
