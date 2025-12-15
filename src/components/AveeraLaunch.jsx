@@ -140,23 +140,23 @@ const AveeraLaunch = () => {
               />
 
             <FloatingInput
-    label="Usage Type *"
-    select
-    name="usage"                    // React state key
-    value={form.usage}
-    onChange={handleChange}
-    onBlur={handleBlur}
-    error={touched.usage && errorsNow.usage}
-    formName={CONFIG.googleForm.fields.usage}  // Google entry ID
-    options={[
-      "Offices",
-      "Schools",
-      "Healthcare",
-      "Premium Hotels",
-      "Fitness & Gyms",
-      "HoReCa",
-    ]}
-  />
+              label="Usage Type *"
+              select
+              name="usage"                    // React state key
+              value={form.usage}
+              onChange={handleChange}
+              onBlur={handleBlur}
+              error={touched.usage && errorsNow.usage}
+              formName={CONFIG.googleForm.fields.usage}  // Google entry ID
+              options={[
+                "Offices",
+                "Schools",
+                "Healthcare",
+                "Premium Hotels",
+                "Fitness & Gyms",
+                "HoReCa",
+              ]}
+            />
 
 
               <FloatingInput

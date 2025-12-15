@@ -5,6 +5,7 @@ const FloatingInput = ({
   options = [],
   error,
   formName,   // Google Forms entry ID
+  id,
   ...props
 }) => {
   const handleSelectChange = (e) => {
@@ -16,16 +17,20 @@ const FloatingInput = ({
     props.onChange(e);
   };
 
+  const inputId = id || props.name;
+
   return (
     <div className={`field ${error ? "has-error" : ""}`}>
       {/* VISIBLE FIELD (REACT CONTROLLED) */}
       {textarea ? (
         <textarea
+          id={inputId}
           placeholder=" "
           {...props}
         />
       ) : select ? (
         <select
+          id={inputId}     
           {...props}                 // name="usage", value, onChange
           onChange={handleSelectChange}
           onBlur={props.onBlur}
@@ -38,13 +43,17 @@ const FloatingInput = ({
           ))}
         </select>
       ) : (
-        <input placeholder=" " {...props} />
+        <input placeholder=" "  id={inputId} {...props} />
       )}
 
-      <label>{label}</label>
+      <label htmlFor={inputId} >{label}</label>
 
-      {error && <span className="error-text">{error}</span>}
-
+      {/* {error && <span className="error-text">{error}</span>} */}
+      {error && (
+        <span className="error-text" style={{ pointerEvents: "none" }}>
+          {error}
+        </span>
+      )}
       {/* HIDDEN FIELD (GOOGLE FORM SUBMISSION) */}
       <input type="hidden" name={formName} value={props.value || ""} />
     </div>
