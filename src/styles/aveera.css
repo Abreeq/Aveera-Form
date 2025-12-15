@@ -9,8 +9,8 @@
   --glass-bg: rgba(255, 255, 255, 0.16);
   --glass-border: rgba(255, 255, 255, 0.3);
 
-  --field-bg: rgba(255, 255, 255, 0.35); /* 🔥 white transparent */
-  --field-border: rgba(255, 255, 255, 0.45);
+  --field-bg: #f8fafc;          /* light gray input */
+  --field-border: #d1d5db;      /* neutral border */
 
   --text: #ffffff;
   --muted: rgba(255, 255, 255, 0.7);
@@ -22,7 +22,7 @@
 ========================= */
 * {
   box-sizing: border-box;
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: "Poppins", system-ui, -apple-system, sans-serif;
 }
 
 body {
@@ -73,6 +73,20 @@ body {
   pointer-events: none;
 }
 
+/* form-container */
+.form-container{
+  width: 100%;
+  max-width: 700px;
+}
+
+.heading{
+  position: relative;
+  text-align: center;
+  font-size: 22px;
+  margin-bottom: 4px;
+  font-weight: 600;   
+  letter-spacing: 0.06em;
+}
 /* =========================
    GLASS CARD
 ========================= */
@@ -86,9 +100,9 @@ body {
   padding: 26px 24px;
   border-radius: 20px;
 
-  background: var(--glass-bg);
-  backdrop-filter: blur(18px);
-  border: 1px solid var(--glass-border);
+  background: #f5f7fa;         
+  backdrop-filter: none;       
+  border: 1px solid #e5e7eb;    
 
   box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
   text-align: center;
@@ -106,7 +120,6 @@ body {
 .logo-wrapper img {
   height: 42px;
   width: auto;
-  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.4));
 }
 
 /* =========================
@@ -116,6 +129,9 @@ body {
   margin: 0;
   font-size: 1.6rem;
   letter-spacing: 0.18em;
+  margin-bottom: 12px;
+  color: #35a0d4;
+  font-weight: 500;
 }
 
 .tagline {
@@ -129,7 +145,7 @@ body {
 ========================= */
 .field {
   position: relative;
-  margin-bottom: 12px;
+  margin-bottom: 15px;
 }
 
 /* =========================
@@ -139,7 +155,7 @@ body {
 .field textarea,
 .field select {
   width: 100%;
-  padding: 22px 10px 9px;
+  padding: 18px 10px 9px;
   border-radius: 12px;
   border: 1px solid var(--field-border);
   background-color: var(--field-bg); /* 🔥 white translucent */
@@ -190,10 +206,10 @@ body {
 .field select:focus + label,
 .field select[data-has-value="true"] + label {
   top: -7px;
-  font-size: 0.58rem;
-  padding: 0 6px;
-  background: rgba(255, 255, 255, 0.85);
-  color: var(--primary);
+  font-size: 0.68rem;
+  padding: 4px 8px;
+  background-color: #35a0d4;
+  color: white;
   border-radius: 6px;
 }
 
